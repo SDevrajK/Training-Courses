@@ -29,6 +29,7 @@ Thumbs.db
 
 # Project internals
 future-training-modules.md
+.memory/
 
 # Data (large files; use your own)
 *.edf
