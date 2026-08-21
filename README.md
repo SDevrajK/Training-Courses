@@ -100,7 +100,7 @@ All courses share a common pedagogical approach:
 
 ## Planned Courses
 
-See [`future-training-modules.md`](future-training-modules.md) for planned extensions, including:
+Planned extensions include:
 
 - **Time-Series Causality & Directional Inference** — Granger causality, transfer entropy, convergent cross-mapping (extends Correlation course)
 - **Advanced Correlation Methods for Autocorrelated Data** — xDF, Monte Carlo parametric simulation (extends Correlation Notebooks 3–5)
