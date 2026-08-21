@@ -4,7 +4,7 @@ A comprehensive tutorial series for learning ridge regression, from fundamentals
 
 ## Overview
 
-This tutorial series provides hands-on learning of ridge regression through progressive lessons, combining theoretical understanding with practical applications. By the end, you'll understand when and why to use ridge regression, how to tune regularization parameters, and how to apply it to real-world neuroscience data.
+This tutorial series provides hands-on learning of ridge regression through progressive Jupyter notebooks, combining theoretical understanding with practical applications. By the end, you'll understand when and why to use ridge regression, how to tune regularization parameters, and how to apply it to real-world neuroscience data.
 
 ### Target Audience
 - Researchers with bachelor's-level understanding of mathematics and algebra
@@ -20,16 +20,16 @@ The tutorials progress from foundational concepts to practical applications in E
 ## Prerequisites
 
 ### Knowledge
-- Basic linear algebra and calculus
+- Basic linear algebra and calculus (review: [`docs/00_PREREQUISITES.md`](docs/00_PREREQUISITES.md))
 - Introductory statistics
 - Understanding of ordinary least squares (OLS) regression
 - Python programming fundamentals
-- NumPy and Pandas basics
+- NumPy basics
 
 ### Software
 - Python 3.8 or higher
 - pip or conda package manager
-- Jupyter Notebook or Python IDE (optional but recommended)
+- Jupyter Notebook or JupyterLab
 
 ## Installation
 
@@ -42,7 +42,7 @@ cd /path/to/Ridge\ Regression
 pip install -r requirements.txt
 
 # Verify installation
-python 00_setup_and_requirements.py
+jupyter notebook 00_setup.ipynb
 ```
 
 ### Individual Package Installation (if needed)
@@ -58,7 +58,7 @@ pip install numpy scipy scikit-learn matplotlib seaborn pandas mne
 |---|-------|-------|---------|------|
 | 1 | OLS vs Ridge: High-Dimensional Data | Why ridge regression? | Synthetic (p >> n) | 2-3 hrs |
 | 2 | Alpha Parameter Tuning | How ridge regularization works | Diabetes | 2-3 hrs |
-| 3 | Cross-Validation for Alpha Selection | Practical hyperparameter optimization | California Housing | 2-3 hrs |
+| 3 | Cross-Validation for Alpha Selection | Practical hyperparameter optimization | Wine | 2-3 hrs |
 | 4 | Ridge vs Lasso vs ElasticNet | Method comparison and selection | Synthetic sparse | 1.5-2 hrs |
 | 5 | Statistical Inference with Ridge | Confidence intervals and hypothesis testing | Diabetes (extended) | 2-3 hrs |
 | 6 | Time Series Ridge Regression | Temporal data and lagged features | Time series | 2-3 hrs |
@@ -70,21 +70,37 @@ pip install numpy scipy scikit-learn matplotlib seaborn pandas mne
 
 **In order (recommended):**
 ```bash
-python 01_ols_vs_ridge_high_dimensional.py
-python 02_alpha_parameter_tuning.py
-python 03_cross_validation_alpha.py
-python 04_ridge_lasso_elasticnet_comparison.py
-python 05_statistical_inference_ridge.py
-python 06_time_series_ridge_regression.py
-python 07_mtrf_eeg_application.py
+jupyter notebook 01_ols_vs_ridge_high_dimensional.ipynb
+jupyter notebook 02_alpha_parameter_tuning.ipynb
+jupyter notebook 03_cross_validation_alpha.ipynb
+jupyter notebook 04_ridge_lasso_elasticnet_comparison.ipynb
+jupyter notebook 05_statistical_inference_ridge.ipynb
+jupyter notebook 06_time_series_ridge_regression.ipynb
+jupyter notebook 07_mtrf_eeg_application.ipynb
 ```
 
-**Or individual lessons:**
-```bash
-python 02_alpha_parameter_tuning.py  # Start with parameter tuning if already familiar with basics
-```
+Each notebook contains inline theory snippets with key equations, references to the full mathematical background in [`docs/`](docs/), and executable code cells.
 
-Each script is self-contained and produces printed output and visualization figures.
+### Behind the Scenes
+
+The original `.py` scripts from which these notebooks were derived are archived in [`legacy/`](legacy/) for reference. The utility modules in `utils/` contain the data generation, plotting, and statistics functions.
+
+## Theory Documents
+
+Each lesson has a corresponding mathematical background document in `docs/`:
+
+| Doc | Topic |
+|-----|-------|
+| [`docs/00_PREREQUISITES.md`](docs/00_PREREQUISITES.md) | Matrix algebra and calculus prerequisites |
+| [`docs/01_THEORY.md`](docs/01_THEORY.md) | OLS vs Ridge — normal equations, eigenvalue perspective |
+| [`docs/02_THEORY.md`](docs/02_THEORY.md) | The regularization parameter $\alpha$ — coefficient paths, bias-variance tradeoff |
+| [`docs/03_THEORY.md`](docs/03_THEORY.md) | Cross-validation — k-fold, GCV, time series CV |
+| [`docs/04_THEORY.md`](docs/04_THEORY.md) | Ridge vs Lasso vs ElasticNet — geometry of regularization |
+| [`docs/05_THEORY.md`](docs/05_THEORY.md) | Statistical inference — bootstrap, permutation tests, effective df |
+| [`docs/06_THEORY.md`](docs/06_THEORY.md) | Time series ridge — lagged features, TRF, convolution |
+| [`docs/07_THEORY.md`](docs/07_THEORY.md) | mTRF for EEG — multivariate TRF, stimulus-response models |
+
+These are self-contained documents with full LaTeX derivations. Each notebook references its corresponding theory doc for deeper study.
 
 ## Learning Objectives
 
@@ -132,31 +148,49 @@ Each script is self-contained and produces printed output and visualization figu
 Ridge Regression/
 ├── requirements.txt                      # Package dependencies
 ├── README.md                            # This file
-├── 00_setup_and_requirements.py          # Environment verification
-├── 01_ols_vs_ridge_high_dimensional.py
-├── 02_alpha_parameter_tuning.py
-├── 03_cross_validation_alpha.py
-├── 04_ridge_lasso_elasticnet_comparison.py
-├── 05_statistical_inference_ridge.py
-├── 06_time_series_ridge_regression.py
-├── 07_mtrf_eeg_application.py
+├── 00_setup.ipynb                       # Environment verification
+├── 01_ols_vs_ridge_high_dimensional.ipynb
+├── 02_alpha_parameter_tuning.ipynb
+├── 03_cross_validation_alpha.ipynb
+├── 04_ridge_lasso_elasticnet_comparison.ipynb
+├── 05_statistical_inference_ridge.ipynb
+├── 06_time_series_ridge_regression.ipynb
+├── 07_mtrf_eeg_application.ipynb
 ├── docs/
+│   ├── 00_PREREQUISITES.md              # Matrix algebra prerequisites
 │   ├── 01_THEORY.md                     # Math background for Lesson 1
-│   └── 02_THEORY.md                     # Math background for Lesson 2
+│   ├── 02_THEORY.md                     # Math background for Lesson 2
+│   ├── 03_THEORY.md                     # Math background for Lesson 3
+│   ├── 04_THEORY.md                     # Math background for Lesson 4
+│   ├── 05_THEORY.md                     # Math background for Lesson 5
+│   ├── 06_THEORY.md                     # Math background for Lesson 6
+│   └── 07_THEORY.md                     # Math background for Lesson 7
 ├── figures/                             # Generated output figures (created on first run)
-└── utils/
-    ├── __init__.py
-    ├── plotting_config.py                # Visualization configuration
-    ├── data_generators.py                # Synthetic data generation
-    └── stats_utils.py                    # Statistical inference utilities
+├── legacy/                              # Original Python scripts (archived)
+│   ├── 00_setup_and_requirements.py
+│   ├── 01_ols_vs_ridge_high_dimensional.py
+│   ├── 02_alpha_parameter_tuning.py
+│   ├── 03_cross_validation_alpha.py
+│   ├── 04_ridge_lasso_elasticnet_comparison.py
+│   ├── 05_statistical_inference_ridge.py
+│   ├── 06_time_series_ridge_regression.py
+│   ├── 07_mtrf_eeg_application.py
+│   └── generate_notebooks.py            # Notebook generation script
+├── utils/
+│   ├── __init__.py
+│   ├── plotting_config.py               # Visualization configuration
+│   ├── data_generators.py               # Synthetic data generation
+│   └── stats_utils.py                   # Statistical inference utilities
+└── .vscode/
+    └── launch.json                      # VS Code debugger config
 ```
 
 ## Datasets Used
 
 ### Included Datasets (scikit-learn)
 - **Diabetes Dataset** (442 samples, 10 features): Medical data for basic examples
-- **California Housing** (20,640 samples, 8 features): Real estate data for large-scale examples
-- **Synthetic Data**: Generated within scripts for controlled demonstrations
+- **Wine Dataset** (178 samples, 13 features): Chemical properties dataset for CV examples
+- **Synthetic Data**: Generated within notebooks for controlled demonstrations
 
 ### Synthetic Data
 - High-dimensional scenarios (p >> n)
@@ -164,17 +198,17 @@ Ridge Regression/
 - Time series with temporal dynamics
 - EEG-like multichannel data
 
-All datasets are freely available and either built into scikit-learn or generated within the scripts.
+All datasets are freely available and either built into scikit-learn or generated within the notebooks.
 
 ## Visualization Standards
 
-All scripts produce publication-quality visualizations with:
+All notebooks produce publication-quality visualizations with:
 - 300 DPI resolution for high-quality output
-- Colorblind-friendly color schemes
+- Colorblind-friendly color schemes (Paul Tol palette)
 - Clear axis labels with units
 - Consistent styling across all lessons
 
-Figures are saved to the `figures/` directory alongside console output.
+Figures are saved to the `figures/` directory alongside inline display in the notebook.
 
 ## Troubleshooting
 
@@ -186,16 +220,14 @@ pip install -r requirements.txt
 ```
 
 ### matplotlib backend issues
-The scripts automatically select an appropriate backend. If issues persist:
+The notebooks automatically select an appropriate backend. If issues persist:
 ```python
 import matplotlib
 matplotlib.use('TkAgg')  # Or 'Qt5Agg', 'Agg' depending on your system
 ```
 
-### Memory errors with large datasets (Lesson 3)
-California Housing dataset is 20MB+. If memory is limited:
-- Use smaller subset: Modify `X, y = load_housing()` to subsample
-- Or skip to Lesson 4 and return to Lesson 3 later
+### Kernel not found / Python version mismatch
+When opening a notebook, select the correct Python kernel (the one where you installed dependencies). Run `python --version` to verify.
 
 ### mTRF package not available (Lesson 7)
 The tutorial includes fallback implementations using scikit-learn. Full mTRF functionality requires:
@@ -235,8 +267,8 @@ minimize: ||y - Xβ||² + α||β||²
 - **Ridge regression theory**: Hoerl & Kennard (1970). "Ridge Regression: Biased Estimation for Nonorthogonal Problems." *Technometrics*, 12(1), 55-67.
 
 ### Recommended Further Reading
-- "The Elements of Statistical Learning" (Hastie, Tibshirani, Friedman) - Chapters 3-4
-- "An Introduction to Statistical Learning" (James, Witten, Hastie, Tibshirani) - Chapter 6
+- "The Elements of Statistical Learning" (Hastie, Tibshirani, Friedman) — Chapters 3-4
+- "An Introduction to Statistical Learning" (James, Witten, Hastie, Tibshirani) — Chapter 6
 
 ### Related Topics (future extensions)
 - Bayesian ridge regression
@@ -244,37 +276,10 @@ minimize: ||y - Xβ||² + α||β||²
 - Robust ridge regression for outliers
 - Ridge regression in high-dimensional genomics
 
-## Getting Help
-
-### Within the Tutorials
-- Each script contains detailed comments explaining scientific rationale
-- Key takeaways are printed at the end of each lesson
-- Visualization titles and axis labels explain what is shown
-
-### Common Questions
-
-**Q: Which lesson should I start with?**
-A: Start with Lesson 1. Each lesson builds on previous concepts. If you already know OLS limitations, you can skip to Lesson 2.
-
-**Q: How long does each lesson take?**
-A: 1.5-4 hours depending on engagement level. Take breaks, run the code, modify parameters, and experiment.
-
-**Q: Can I run Lesson 7 without doing Lessons 1-6?**
-A: Not recommended. Lesson 7 assumes familiarity with cross-validation, alpha tuning, and statistical inference from earlier lessons.
-
-**Q: How is this different from just reading documentation?**
-A: These tutorials emphasize hands-on learning with visualizations showing *why* ridge regression works. Documentation explains *what*; these tutorials explain *why* and *when*.
-
-## Contributing & Feedback
-
-If you find errors or have suggestions:
-- Follow the code style: minimal, clean, descriptive naming, documented parameters
-
 ## License
 
-MIT License. See [LICENSE](../LICENSE) for details.
+MIT License.
 
 ---
 
-**Last Updated:** December 2025
-**For questions or issues:** Refer to individual lesson files for detailed code comments
+**Last Updated:** June 2026
